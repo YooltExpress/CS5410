@@ -1,0 +1,19 @@
+[gd_scene load_steps=2 format=3 uid="uid://l1o4pja8imob"]
+
+[ext_resource type="Script" uid="uid://estp36dmmbny" path="res://scripts/GameRestart.cs" id="1_j5kwf"]
+
+[node name="GameRestart" type="CanvasLayer"]
+script = ExtResource("1_j5kwf")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Button" type="Button" parent="Control"]
+layout_mode = 0
+offset_right = 1151.0
+offset_bottom = 648.0
+text = "Click anywhere to start"
+flat = true

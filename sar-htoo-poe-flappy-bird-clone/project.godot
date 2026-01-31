@@ -1,0 +1,35 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Sar-HtooPoe-FlappyBirdClone"
+run/main_scene="uid://cwi8hplltrhou"
+config/features=PackedStringArray("4.5", "C#", "Forward Plus")
+config/icon="res://icon.svg"
+
+[display]
+
+window/stretch/mode="viewport"
+
+[dotnet]
+
+project/assembly_name="Sar-HtooPoe-FlappyBirdClone"
+
+[layer_names]
+
+2d_physics/layer_1="Bird"
+2d_physics/layer_2="Pipes"
+2d_physics/layer_3="Ground"
+
+[rendering]
+
+2d/snap/snap_2d_transforms_to_pixel=true
+2d/snap/snap_2d_vertices_to_pixel=true

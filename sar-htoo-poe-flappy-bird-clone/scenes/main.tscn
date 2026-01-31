@@ -1,0 +1,164 @@
+[gd_scene load_steps=18 format=3 uid="uid://cwi8hplltrhou"]
+
+[ext_resource type="Script" uid="uid://du21rg4iffuco" path="res://scripts/GameManager.cs" id="1_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://bwsa7jknv621i" path="res://scenes/Barrier.tscn" id="2_tefeu"]
+[ext_resource type="Texture2D" uid="uid://2o7egrbmmh3u" path="res://flappybirdphotos/Flappy Bird Assets/Background/Background7.png" id="4_tefeu"]
+[ext_resource type="PackedScene" uid="uid://bio8o8epqekpe" path="res://scenes/bird.tscn" id="5_eb6dy"]
+[ext_resource type="Texture2D" uid="uid://cvr0inxetmr8b" path="res://flappybirdphotos/Flappy Bird Assets/Tiles/Style 1/SimpleStyle1.png" id="5_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://bys15nd7lqejr" path="res://scenes/ground.tscn" id="6_trceg"]
+[ext_resource type="Script" uid="uid://bhpt1kdhtymws" path="res://scripts/Camera2d.cs" id="7_trceg"]
+[ext_resource type="PackedScene" uid="uid://burtkh4h5jfpd" path="res://scenes/game_over_ui.tscn" id="8_85g3d"]
+[ext_resource type="PackedScene" uid="uid://l1o4pja8imob" path="res://scenes/game_restart.tscn" id="10_ya4ey"]
+[ext_resource type="FontFile" uid="uid://cfd8rmw65fe4" path="res://Ithaca-LVB75.ttf" id="11_a8y0u"]
+[ext_resource type="AudioStream" uid="uid://ijuihwyt6und" path="res://sounds/flap.mp3" id="12_eb6dy"]
+[ext_resource type="AudioStream" uid="uid://dcxi4xt3a5q0r" path="res://car-crash-sound-effect-376874.mp3" id="12_trceg"]
+[ext_resource type="AudioStream" uid="uid://bsta2elevsa4w" path="res://sounds/point.mp3" id="13_a8y0u"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_jbj1t"]
+font = ExtResource("11_a8y0u")
+font_size = 40
+font_color = Color(0.5294118, 0.80784315, 0.92941177, 1)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ya4ey"]
+friction = 0.0
+bounce = 0.5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ya4ey"]
+size = Vector2(2405, 41)
+
+[sub_resource type="LabelSettings" id="LabelSettings_trceg"]
+font = ExtResource("11_a8y0u")
+font_size = 30
+font_color = Color(1, 0.84313726, 0, 1)
+outline_size = 10
+
+[node name="Main" type="Node2D"]
+
+[node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("bird", "scoreSound", "ScoreLabel")]
+script = ExtResource("1_tbgi4")
+barrierScene = ExtResource("2_tefeu")
+barrierSpawnInterval = 350.0
+bird = NodePath("../Bird")
+scoreSound = NodePath("../Point")
+ScoreLabel = NodePath("../Score/ScoreLabel")
+
+[node name="Parallax2D" type="Parallax2D" parent="."]
+scroll_scale = Vector2(1, 0)
+scroll_offset = Vector2(-45, -4)
+repeat_size = Vector2(1100, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D"]
+texture_filter = 1
+texture_repeat = 3
+position = Vector2(580, 403)
+scale = Vector2(4.556152, 3.2075193)
+texture = ExtResource("4_tefeu")
+
+[node name="Parallax2D2" type="Parallax2D" parent="."]
+scroll_scale = Vector2(2, 0)
+repeat_size = Vector2(200, 0)
+repeat_times = 15
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D2"]
+texture_filter = 1
+texture_repeat = 3
+position = Vector2(1094, 623.00006)
+scale = Vector2(5.305409, 7.0000014)
+texture = ExtResource("5_o6xl0")
+region_enabled = true
+region_rect = Rect2(-0.4562931, 80.76201, 63.788773, 30.888489)
+
+[node name="Bird" parent="." node_paths=PackedStringArray("Flap", "Die") instance=ExtResource("5_eb6dy")]
+Flap = NodePath("../Flap")
+Die = NodePath("../Die")
+
+[node name="Ground" parent="." node_paths=PackedStringArray("bird") instance=ExtResource("6_trceg")]
+bird = NodePath("../Bird")
+
+[node name="Camera2D" parent="Ground" index="1"]
+script = ExtResource("7_trceg")
+
+[node name="GameOverUI" parent="." node_paths=PackedStringArray("_container", "currentScoreLabel", "highScoreLabel", "scoreLabel") instance=ExtResource("8_85g3d")]
+_container = NodePath("Container")
+currentScoreLabel = NodePath("../Score/ScoreDie")
+highScoreLabel = NodePath("../Score/HighScore")
+scoreLabel = NodePath("../Score/ScoreLabel")
+
+[node name="Label" parent="GameOverUI/Container" index="1"]
+label_settings = SubResource("LabelSettings_jbj1t")
+
+[node name="GameRestart" parent="." node_paths=PackedStringArray("startContainer") instance=ExtResource("10_ya4ey")]
+process_mode = 3
+startContainer = NodePath("Control")
+
+[node name="Button" parent="GameRestart/Control" index="0"]
+theme_override_fonts/font = ExtResource("11_a8y0u")
+theme_override_font_sizes/font_size = 40
+
+[node name="Ceiling" type="StaticBody2D" parent="." groups=["Ceiling"]]
+physics_material_override = SubResource("PhysicsMaterial_ya4ey")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ceiling"]
+position = Vector2(1151.5, -20)
+shape = SubResource("RectangleShape2D_ya4ey")
+
+[node name="Flap" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12_eb6dy")
+max_polyphony = 4
+parameters/looping = false
+
+[node name="Die" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12_trceg")
+max_polyphony = 4
+parameters/looping = false
+
+[node name="Point" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13_a8y0u")
+max_polyphony = 4
+parameters/looping = false
+
+[node name="Score" type="CanvasLayer" parent="."]
+
+[node name="ScoreLabel" type="Label" parent="Score"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+label_settings = SubResource("LabelSettings_trceg")
+horizontal_alignment = 1
+
+[node name="ScoreDie" type="Label" parent="Score"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -2.0
+offset_top = 98.0
+offset_right = 38.0
+offset_bottom = 140.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("11_a8y0u")
+theme_override_font_sizes/font_size = 30
+label_settings = SubResource("LabelSettings_trceg")
+horizontal_alignment = 1
+
+[node name="HighScore" type="Label" parent="Score"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 147.0
+offset_right = 40.0
+offset_bottom = 189.0
+grow_horizontal = 2
+label_settings = SubResource("LabelSettings_trceg")
+horizontal_alignment = 1
+
+[connection signal="pressed" from="GameOverUI/Container/Button" to="GameOverUI" method="OnRestartButtonPressed"]
+[connection signal="pressed" from="GameRestart/Control/Button" to="GameRestart" method="OnStartButtonPressed"]
+
+[editable path="Bird"]
+[editable path="Ground"]
+[editable path="GameOverUI"]
+[editable path="GameRestart"]

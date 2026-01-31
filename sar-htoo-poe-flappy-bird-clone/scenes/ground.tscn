@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://bys15nd7lqejr"]
+
+[ext_resource type="Script" uid="uid://dikfy5urh387q" path="res://scripts/Ground.cs" id="1_pybca"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jyhfs"]
+size = Vector2(2348, 141.5)
+
+[node name="Ground" type="CharacterBody2D" node_paths=PackedStringArray("bird")]
+collision_layer = 4
+script = ExtResource("1_pybca")
+bird = NodePath("")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1128, 621)
+shape = SubResource("RectangleShape2D_jyhfs")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(575, 327)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
